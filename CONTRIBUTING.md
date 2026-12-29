@@ -4,13 +4,18 @@ Thanks for helping improve zed-bats.
 
 ## Development
 
-The extension itself has no Rust code: Zed reads `extension.toml` and the query and config files under `languages/bats/`. The tests live in a separate Cargo package under `test/`, outside the extension root, because Zed builds any `Cargo.toml` at the root as a Rust extension. They need a stable Rust toolchain and a C compiler to build the grammar.
+The extension crate lives at the repository root (`Cargo.toml` and `src/bats.rs`) and compiles to `wasm32-wasip2` to launch `bash-language-server` for Bats files. The grammar, query, and task tests live in a separate Cargo package under `test/` so their native C grammar dev-dependencies stay out of the WASM build. Development needs a stable Rust toolchain with the `wasm32-wasip2` target and a C compiler to build the grammar.
 
 ```sh
-cd test
-cargo test
+cargo test --locked
 cargo fmt --check
-cargo clippy --all-targets -- -D warnings
+cargo clippy --all-targets --locked -- -D warnings
+cargo build --release --target wasm32-wasip2 --locked
+
+cd test
+cargo test --locked
+cargo fmt --check
+cargo clippy --all-targets --locked -- -D warnings
 bats .
 ```
 
@@ -36,7 +41,7 @@ Add or update tests for behavior changes. Pull requests should explain the probl
 
 Merging to `main` does not reach Zed users. Zed's [extension registry](https://github.com/zed-industries/extensions) pins this repository as the `extensions/bats` submodule and lists its version under `[bats]` in `extensions.toml`, so a release takes two steps:
 
-1. Release here. Bump `version` in `extension.toml`, date the CHANGELOG's Unreleased section, and merge. Then push a signed `vX.Y.Z` tag on the merge commit and create a GitHub release from the CHANGELOG entry.
+1. Release here. Bump `version` in `extension.toml` and `Cargo.toml`, update `Cargo.lock` (`cargo update -p zed_bats`), date the CHANGELOG's Unreleased section, and merge. Then push a signed `vX.Y.Z` tag on the merge commit and create a GitHub release from the CHANGELOG entry.
 2. Publishing the release runs the [Zed registry workflow](.github/workflows/registry.yml), which runs [`.github/scripts/update-registry.sh`](.github/scripts/update-registry.sh) to open a pull request to `zed-industries/extensions` that [updates the extension](https://zed.dev/docs/extensions/publishing/updating-and-maintenance): it moves the `extensions/bats` submodule to the tagged commit and sets `[bats] version` from the tag. It pushes the `bats-vX.Y.Z` branch to the `nertzy/extensions` fork with the `COMMITTER_TOKEN` secret, a classic personal access token with the `repo` and `workflow` scopes. Prereleases are skipped.
 
    If the workflow fails after creating the `bats-vX.Y.Z` branch on `nertzy/extensions`, delete that branch before rerunning its job from the Actions tab (unless a pull request was already opened from it), since the script refuses to overwrite an existing branch.
