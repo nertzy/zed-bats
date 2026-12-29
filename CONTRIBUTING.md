@@ -11,7 +11,7 @@ cd test
 cargo test
 cargo fmt --check
 cargo clippy --all-targets -- -D warnings
-bats tasks.bats
+bats .
 ```
 
 `cargo fmt` fixes formatting findings.
@@ -37,9 +37,9 @@ Add or update tests for behavior changes. Pull requests should explain the probl
 Merging to `main` does not reach Zed users. Zed's [extension registry](https://github.com/zed-industries/extensions) pins this repository as the `extensions/bats` submodule and lists its version under `[bats]` in `extensions.toml`, so a release takes two steps:
 
 1. Release here. Bump `version` in `extension.toml`, date the CHANGELOG's Unreleased section, and merge. Then push a signed `vX.Y.Z` tag on the merge commit and create a GitHub release from the CHANGELOG entry.
-2. Publishing the release runs the [Zed registry workflow](.github/workflows/registry.yml), which uses [zed-extension-action](https://github.com/huacnlee/zed-extension-action) to open a pull request to `zed-industries/extensions` that [updates the extension](https://zed.dev/docs/extensions/publishing/updating-and-maintenance): it moves the `extensions/bats` submodule to the tagged commit and sets `[bats] version` from the tag. It pushes the `bats-vX.Y.Z` branch to the `nertzy/extensions` fork with the `COMMITTER_TOKEN` secret, a classic personal access token with the `repo` and `workflow` scopes. Prereleases are skipped.
+2. Publishing the release runs the [Zed registry workflow](.github/workflows/registry.yml), which runs [`.github/scripts/update-registry.sh`](.github/scripts/update-registry.sh) to open a pull request to `zed-industries/extensions` that [updates the extension](https://zed.dev/docs/extensions/publishing/updating-and-maintenance): it moves the `extensions/bats` submodule to the tagged commit and sets `[bats] version` from the tag. It pushes the `bats-vX.Y.Z` branch to the `nertzy/extensions` fork with the `COMMITTER_TOKEN` secret, a classic personal access token with the `repo` and `workflow` scopes. Prereleases are skipped.
 
-   If the workflow fails, check `nertzy/extensions` for a `bats-vX.Y.Z` branch before rerunning its job from the Actions tab. The action always creates that branch, so a rerun fails while it exists; delete it first unless a pull request was already opened from it.
+   If the workflow fails after creating the `bats-vX.Y.Z` branch on `nertzy/extensions`, delete that branch before rerunning its job from the Actions tab (unless a pull request was already opened from it), since the script refuses to overwrite an existing branch.
 
    That repository's [AI policy](https://github.com/zed-industries/extensions/blob/main/AI_POLICY.md) bans pull requests from autonomous agents and requires a human to write pull request text and review replies.
 
