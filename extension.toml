@@ -8,4 +8,4 @@ repository = "https://github.com/nertzy/zed-bats"
 
 [grammars.bats]
 repository = "https://github.com/nertzy/tree-sitter-bats"
-rev = "98c736e390f55ea35ece234e5afa139cb7f8551e" # v0.2.0
+rev = "d4a5226512752e82687b93aaa8e83560d6fa2af8" # v0.2.1

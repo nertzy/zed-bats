@@ -2,6 +2,12 @@
 
 Notable changes to `zed-bats` are documented here.
 
+## [Unreleased]
+
+### Fixed
+
+- Updated to the tree-sitter-bats 0.2.1 grammar, fixing an out-of-bounds read in the external scanner on non-ASCII code points inside brace expressions.
+
 ## [0.1.1] - 2026-11-03
 
 ### Changed
