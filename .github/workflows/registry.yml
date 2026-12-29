@@ -19,9 +19,20 @@ jobs:
     timeout-minutes: 5
 
     steps:
-      - uses: huacnlee/zed-extension-action@82920ff0876879f65ffbcfa3403589114a8919c6 # v2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          extension-name: bats
-          push-to: nertzy/extensions
+          persist-credentials: false
+      - name: Open Zed registry pull request
+        shell: bash
         env:
-          COMMITTER_TOKEN: ${{ secrets.COMMITTER_TOKEN }}
+          GH_TOKEN: ${{ secrets.COMMITTER_TOKEN }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          RELEASE_SHA: ${{ github.sha }}
+          RELEASE_URL: ${{ github.event.release.html_url }}
+        run: |
+          .github/scripts/update-registry.sh \
+            --extension bats \
+            --fork nertzy/extensions \
+            --tag "$RELEASE_TAG" \
+            --sha "$RELEASE_SHA" \
+            --release-url "$RELEASE_URL"

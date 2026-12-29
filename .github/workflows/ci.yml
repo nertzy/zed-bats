@@ -32,10 +32,11 @@ jobs:
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           workspaces: test
-      - name: Shellcheck task commands
+      - name: Shellcheck scripts and task commands
         shell: bash
         working-directory: .
         run: |
+          shellcheck --shell=bash .github/scripts/update-registry.sh
           for i in $(jq 'keys[]' languages/bats/tasks.json); do
             jq -r ".[$i].command" languages/bats/tasks.json | shellcheck --shell=bash -
           done
@@ -64,4 +65,4 @@ jobs:
         with:
           workspaces: test
       - run: cargo test --locked
-      - run: bats tasks.bats
+      - run: bats .
