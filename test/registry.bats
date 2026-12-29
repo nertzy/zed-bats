@@ -346,3 +346,27 @@ EOF
   [ "$output" = "https://github.com/zed-industries/extensions/pull/9999" ]
   jq -r '.tree[1].content' "$MOCK_DIR/body_6.json" | grep -A2 '^\[bats\]$' | grep -q '^version = "0.1.3"$'
 }
+
+@test "rejects a following flag as a missing option value without API calls" {
+  run "$script" \
+    --extension bats \
+    --fork nertzy/extensions \
+    --tag v0.1.3 \
+    --sha aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa \
+    --release-url --dry-run
+  [ "$status" -ne 0 ]
+  [[ "$output" == *"missing value for --release-url"* ]]
+  [ ! -e "$MOCK_DIR/calls.log" ]
+}
+
+@test "rejects non-http release URL without API calls" {
+  run "$script" \
+    --extension bats \
+    --fork nertzy/extensions \
+    --tag v0.1.3 \
+    --sha aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa \
+    --release-url "not-a-url"
+  [ "$status" -ne 0 ]
+  [[ "$output" == *"invalid --release-url"* ]]
+  [ ! -e "$MOCK_DIR/calls.log" ]
+}

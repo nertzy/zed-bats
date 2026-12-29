@@ -36,7 +36,7 @@ die() {
 }
 
 require_value() {
-  if [[ "$2" -lt 2 ]]; then
+  if [[ "$2" -lt 2 || -z "${3-}" || "${3-}" == -* ]]; then
     printf 'update-registry.sh: missing value for %s\n\n' "$1" >&2
     usage >&2
     exit 1
@@ -58,32 +58,32 @@ while [[ $# -gt 0 ]]; do
       exit 0
       ;;
     --extension)
-      require_value "$1" "$#"
+      require_value "$1" "$#" "${2-}"
       extension=$2
       shift 2
       ;;
     --fork)
-      require_value "$1" "$#"
+      require_value "$1" "$#" "${2-}"
       fork=$2
       shift 2
       ;;
     --tag)
-      require_value "$1" "$#"
+      require_value "$1" "$#" "${2-}"
       tag=$2
       shift 2
       ;;
     --sha)
-      require_value "$1" "$#"
+      require_value "$1" "$#" "${2-}"
       sha=$2
       shift 2
       ;;
     --registry)
-      require_value "$1" "$#"
+      require_value "$1" "$#" "${2-}"
       registry=$2
       shift 2
       ;;
     --release-url)
-      require_value "$1" "$#"
+      require_value "$1" "$#" "${2-}"
       release_url=$2
       shift 2
       ;;
@@ -110,6 +110,9 @@ done
 [[ "$tag" =~ ^v([0-9]+\.[0-9]+\.[0-9]+)$ ]] || die "invalid --tag (expected vX.Y.Z): '$tag'"
 version="${BASH_REMATCH[1]}"
 [[ "$sha" =~ ^[0-9a-f]{40}$ ]] || die "invalid --sha (expected 40 lowercase hex chars): '$sha'"
+if [[ -n "$release_url" ]]; then
+  [[ "$release_url" =~ ^https?:// ]] || die "invalid --release-url (expected http(s) URL): '$release_url'"
+fi
 
 for cmd in gh jq awk; do
   command -v "$cmd" >/dev/null 2>&1 || die "required command not found: $cmd"
