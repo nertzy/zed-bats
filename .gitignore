@@ -2,5 +2,8 @@
 /grammars/
 /extension.wasm
 
+# Extension build output
+/target/
+
 # Query test harness
 /test/target/

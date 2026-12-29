@@ -72,6 +72,47 @@ fn language_uses_the_pinned_grammar() {
 }
 
 #[test]
+fn language_server_is_registered_for_bats() {
+    let extension = read_toml("../extension.toml");
+    let language = read_toml("../languages/bats/config.toml");
+    let language_name = language["name"].as_str().unwrap();
+    let server = get(
+        &extension,
+        &["language_servers", "bats-bash-language-server"],
+    );
+
+    let languages: Vec<&str> = server["languages"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|value| value.as_str().unwrap())
+        .collect();
+    assert_eq!(languages, vec![language_name]);
+    assert_eq!(
+        server["language_ids"][language_name].as_str(),
+        Some("shellscript")
+    );
+}
+
+#[test]
+fn extension_crate_matches_manifest() {
+    let extension = read_toml("../extension.toml");
+    let cargo = read_toml("../Cargo.toml");
+
+    assert_eq!(
+        cargo["package"]["version"].as_str(),
+        extension["version"].as_str()
+    );
+    let crate_types: Vec<&str> = cargo["lib"]["crate-type"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|value| value.as_str().unwrap())
+        .collect();
+    assert_eq!(crate_types, vec!["cdylib"]);
+}
+
+#[test]
 fn grammar_parses_a_bats_file() {
     let mut parser = tree_sitter::Parser::new();
     parser
