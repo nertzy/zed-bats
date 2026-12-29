@@ -1,6 +1,16 @@
 version: 2
 updates:
   - package-ecosystem: cargo
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      cargo-dependencies:
+        patterns: ["*"]
+
+  - package-ecosystem: cargo
     directory: /test
     schedule:
       interval: weekly
