@@ -1,0 +1,135 @@
+{
+  "Shebang": {
+    "prefix": ["#!", "shebang"],
+    "body": ["#!/usr/bin/env bats", "", "$0"],
+    "description": "Bats shebang line"
+  },
+  "New Bats file": {
+    "prefix": "bats",
+    "body": [
+      "#!/usr/bin/env bats",
+      "",
+      "bats_require_minimum_version ${1:1.5.0}",
+      "",
+      "@test \"${2:description}\" {",
+      "  $0",
+      "}"
+    ],
+    "description": "New Bats test file with shebang, minimum version, and @test block"
+  },
+  "Test block": {
+    "prefix": ["@test", "test"],
+    "body": ["@test \"${1:description}\" {", "  $0", "}"],
+    "description": "Bats @test block"
+  },
+  "Skipped test block": {
+    "prefix": ["@test skip", "testskip"],
+    "body": [
+      "@test \"${1:description}\" {",
+      "  skip \"${2:reason}\"",
+      "  $0",
+      "}"
+    ],
+    "description": "Bats @test block with skip"
+  },
+  "Setup hook": {
+    "prefix": "setup",
+    "body": ["setup() {", "  $0", "}"],
+    "description": "Bats setup hook, run before each test"
+  },
+  "Teardown hook": {
+    "prefix": "teardown",
+    "body": ["teardown() {", "  $0", "}"],
+    "description": "Bats teardown hook, run after each test"
+  },
+  "Setup file hook": {
+    "prefix": "setup_file",
+    "body": ["setup_file() {", "  $0", "}"],
+    "description": "Bats setup_file hook, run once before the file's tests"
+  },
+  "Teardown file hook": {
+    "prefix": "teardown_file",
+    "body": ["teardown_file() {", "  $0", "}"],
+    "description": "Bats teardown_file hook, run once after the file's tests"
+  },
+  "Run and check status and output": {
+    "prefix": "run",
+    "body": [
+      "run ${1:command}",
+      "[ \"\\$status\" -eq ${2:0} ]",
+      "[ \"\\$output\" = \"${3:expected}\" ]",
+      "$0"
+    ],
+    "description": "Run a command and assert $status and $output"
+  },
+  "Run with expected status and separate stderr": {
+    "prefix": "run --separate-stderr",
+    "body": ["run -${1:0} --separate-stderr ${2:command}", "$0"],
+    "description": "Run a command with expected exit status and separate $stderr"
+  },
+  "Load helper": {
+    "prefix": "load",
+    "body": "load \"${1:test_helper}\"$0",
+    "description": "Load a Bats helper file relative to the test file"
+  },
+  "Load library": {
+    "prefix": ["bats_load_library", "load_library"],
+    "body": "bats_load_library \"${1:bats-support}\"$0",
+    "description": "Load a Bats library from BATS_LIB_PATH"
+  },
+  "Require minimum Bats version": {
+    "prefix": ["bats_require_minimum_version", "min_version"],
+    "body": "bats_require_minimum_version ${1:1.5.0}$0",
+    "description": "Require at least the given Bats version"
+  },
+  "Test tags": {
+    "prefix": ["# bats test_tags=", "test_tags"],
+    "body": "# bats test_tags=${1:tag}$0",
+    "description": "Tag the following Bats test"
+  },
+  "File tags": {
+    "prefix": ["# bats file_tags=", "file_tags"],
+    "body": "# bats file_tags=${1:tag}$0",
+    "description": "Tag all tests in this Bats file"
+  },
+  "Skip test": {
+    "prefix": "skip",
+    "body": "skip \"${1:reason}\"$0",
+    "description": "Skip the current Bats test with a reason"
+  },
+  "Assert success (bats-assert)": {
+    "prefix": "assert_success",
+    "body": "assert_success$0",
+    "description": "Assert exit status 0 (requires bats-assert)"
+  },
+  "Assert failure (bats-assert)": {
+    "prefix": "assert_failure",
+    "body": "assert_failure ${1:1}$0",
+    "description": "Assert non-zero exit status (requires bats-assert)"
+  },
+  "Assert output (bats-assert)": {
+    "prefix": "assert_output",
+    "body": "assert_output \"${1:expected}\"$0",
+    "description": "Assert exact command output (requires bats-assert)"
+  },
+  "Assert partial output (bats-assert)": {
+    "prefix": "assert_output --partial",
+    "body": "assert_output --partial \"${1:expected}\"$0",
+    "description": "Assert command output contains substring (requires bats-assert)"
+  },
+  "Assert line (bats-assert)": {
+    "prefix": "assert_line",
+    "body": "assert_line --index ${1:0} \"${2:expected}\"$0",
+    "description": "Assert a specific output line (requires bats-assert)"
+  },
+  "Refute output (bats-assert)": {
+    "prefix": "refute_output",
+    "body": "refute_output --partial \"${1:unexpected}\"$0",
+    "description": "Assert command output does not contain substring (requires bats-assert)"
+  },
+  "Fail test (bats-support)": {
+    "prefix": "fail",
+    "body": "fail \"${1:message}\"$0",
+    "description": "Fail the current test with a message (requires bats-support)"
+  }
+}
