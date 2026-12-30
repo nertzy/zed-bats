@@ -17,4 +17,8 @@
     (_)* @function.inside
     ")")) @function.around
 
-[(comment) (test_marker_comment)]+ @comment.around
+[
+  (comment)
+  (test_marker_comment)
+  (tag_directive)
+]+ @comment.around

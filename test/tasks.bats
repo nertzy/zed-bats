@@ -60,3 +60,10 @@ run_test_named() {
   [ "$status" -eq 0 ]
   [ "${lines[0]}" = 1..8 ]
 }
+
+@test "runs tests matching a tag directive" {
+  export ZED_CUSTOM_BATS_TAG_DIRECTIVE='# bats test_tags=regex, fast'
+  run_task bats-tag
+  [ "$status" -eq 0 ]
+  [ "$output" = $'1..1\nok 1 matches a.b* (literally) [x] {y} ^$ | +? \\ too' ]
+}

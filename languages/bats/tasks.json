@@ -5,17 +5,12 @@
     "shell": {
       "with_arguments": {
         "program": "bash",
-        "args": [
-          "--norc",
-          "--noprofile"
-        ]
+        "args": ["--norc", "--noprofile"]
       }
     },
     "save": "current",
     "show_command": false,
-    "tags": [
-      "bats-test"
-    ]
+    "tags": ["bats-test"]
   },
   {
     "label": "bats $ZED_FILENAME",
@@ -23,15 +18,23 @@
     "shell": {
       "with_arguments": {
         "program": "bash",
-        "args": [
-          "--norc",
-          "--noprofile"
-        ]
+        "args": ["--norc", "--noprofile"]
       }
     },
     "save": "current",
-    "tags": [
-      "bats-file"
-    ]
+    "tags": ["bats-file"]
+  },
+  {
+    "label": "bats $ZED_FILENAME ($ZED_CUSTOM_BATS_TAG_DIRECTIVE)",
+    "command": "tags=$(printenv ZED_CUSTOM_BATS_TAG_DIRECTIVE); tags=${tags#*=}; tags=${tags// /}\nexec bats --filter-tags \"$tags\" \"$(printenv ZED_FILE)\"",
+    "shell": {
+      "with_arguments": {
+        "program": "bash",
+        "args": ["--norc", "--noprofile"]
+      }
+    },
+    "save": "current",
+    "show_command": false,
+    "tags": ["bats-tag"]
   }
 ]

@@ -20,7 +20,7 @@ expression: "render(&matches(\"overrides\", &read(FIXTURE)))"
 
   @string 21:17 "hello, world"
 
-  @comment.inclusive 24:1 # bats test_tags=regex
+  @comment.inclusive 24:1 # bats test_tags=regex, fast
 
   @string 25:7 'matches a.b* (literally) [x] {y} ^$ | +? \ too'
 

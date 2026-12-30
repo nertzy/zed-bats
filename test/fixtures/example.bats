@@ -21,7 +21,7 @@ helper() {
   [ "$output" = "hello, world" ]
 }
 
-# bats test_tags=regex
+# bats test_tags=regex, fast
 @test 'matches a.b* (literally) [x] {y} ^$ | +? \ too' {
   [[ "abc" =~ ^a ]]
 }

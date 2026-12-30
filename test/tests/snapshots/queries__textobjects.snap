@@ -19,7 +19,7 @@ expression: "render(&matches(\"textobjects\", &read(FIXTURE)))"
   @function.inside 20:3 [ "$status" -eq 0 ]
   @function.inside 21:3 [ "$output" = "hello, world" ]
 
-  @comment.around 24:1 # bats test_tags=regex
+  @comment.around 24:1 # bats test_tags=regex, fast
 
   @function.around 25:1 @test 'matches a.b* (literally) [x] {y} ^$ | +? \ too' { …
   @function.inside 26:3 [[ "abc" =~ ^a ]]

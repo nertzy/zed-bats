@@ -129,6 +129,10 @@ fn substitution_leaves_the_commands_untouched() {
             "ZED_CUSTOM_BATS_TEST_NAME".to_string(),
             "\"$y\"".to_string(),
         ),
+        (
+            "ZED_CUSTOM_BATS_TAG_DIRECTIVE".to_string(),
+            "# bats test_tags=$z".to_string(),
+        ),
     ]);
     for task in tasks() {
         let command = task["command"].as_str().unwrap();
@@ -140,6 +144,12 @@ fn substitution_leaves_the_commands_untouched() {
 fn the_test_task_needs_a_test_name() {
     let variables = HashMap::from([("ZED_FILENAME".to_string(), "example.bats".to_string())]);
     assert!(substitute(task("bats-test")["label"].as_str().unwrap(), &variables).is_err());
+}
+
+#[test]
+fn the_tag_task_needs_a_tag() {
+    let variables = HashMap::from([("ZED_FILENAME".to_string(), "example.bats".to_string())]);
+    assert!(substitute(task("bats-tag")["label"].as_str().unwrap(), &variables).is_err());
 }
 
 #[test]
@@ -196,4 +206,36 @@ fn the_file_task_runs_the_whole_file() {
         String::from_utf8_lossy(&output.stderr)
     );
     assert!(String::from_utf8_lossy(&output.stdout).starts_with("1..8\n"));
+}
+
+#[test]
+fn each_tag_runnable_runs_tests_with_those_tags() {
+    let task = task("bats-tag");
+    let expected = [
+        ("# bats file_tags=fixture", "1..8\n"),
+        ("# bats test_tags=regex, fast", "1..1\n"),
+    ];
+    let runnables = runnables("bats-tag");
+    assert_eq!(runnables.len(), expected.len());
+
+    for (runnable, (directive, plan)) in runnables.iter().zip(expected) {
+        let vars = variables(&fixture(), runnable);
+        assert_eq!(
+            vars.get("ZED_CUSTOM_BATS_TAG_DIRECTIVE")
+                .map(String::as_str),
+            Some(directive)
+        );
+        let output = run(&task, &vars);
+
+        assert!(
+            output.status.success(),
+            "{runnable:?}; stderr: {}",
+            String::from_utf8_lossy(&output.stderr)
+        );
+        assert!(
+            String::from_utf8_lossy(&output.stdout).starts_with(plan),
+            "{}",
+            String::from_utf8_lossy(&output.stdout)
+        );
+    }
 }

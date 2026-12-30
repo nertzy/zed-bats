@@ -1,4 +1,8 @@
-[(comment) (test_marker_comment)] @comment.inclusive
+[
+  (comment)
+  (test_marker_comment)
+  (tag_directive)
+] @comment.inclusive
 
 [
   (string)

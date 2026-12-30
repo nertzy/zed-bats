@@ -6,6 +6,14 @@ expression: "render(&matches(\"highlights\", &read(FIXTURE)))"
 
   @comment 3:1 # bats file_tags=fixture
 
+  @keyword.directive 3:3 bats
+
+  @keyword.directive 3:8 file_tags
+
+  @operator 3:17 =
+
+  @label 3:18 fixture
+
   @function.builtin 4:1 bats_require_minimum_version
 
   @function.builtin 6:1 setup_file
@@ -106,7 +114,19 @@ expression: "render(&matches(\"highlights\", &read(FIXTURE)))"
 
   @punctuation.bracket 22:1 }
 
-  @comment 24:1 # bats test_tags=regex
+  @comment 24:1 # bats test_tags=regex, fast
+
+  @keyword.directive 24:3 bats
+
+  @keyword.directive 24:8 test_tags
+
+  @operator 24:17 =
+
+  @label 24:18 regex
+
+  @operator 24:23 ,
+
+  @label 24:25 fast
 
   @keyword 25:1 @test
 
