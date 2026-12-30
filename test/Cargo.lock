@@ -434,9 +434,9 @@ dependencies = [
 
 [[package]]
 name = "tree-sitter-bats"
-version = "0.2.1"
+version = "0.3.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ad27b076ae09eb1f957635db82f763cc46dd39f7f55e145d2a3ab8c936e41a1e"
+checksum = "7fb492ce71e7a1e395324a90425247a0a71030518bce035e86e6bf7ced7fd8ef"
 dependencies = [
  "cc",
  "tree-sitter-language",

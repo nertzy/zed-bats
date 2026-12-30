@@ -8,7 +8,8 @@
 
 - **Run a test from the gutter.** Each `@test`, and each function Bats runs as a test (`name() { # @test`), gets a run button. It runs exactly that test: the button hands the task the test's name as written, and the task strips its quotes as Bats does and passes it to `bats --filter` as an escaped, anchored regex.
 - **Run the file.** A run button on the first line runs `bats` on the whole file.
-- **Highlighting** from tree-sitter-bats's own `highlights.scm`: Bats keywords, helpers (`run`, `load`, `skip`, …), hooks (`setup`, `teardown`, …), and variables (`$status`, `$output`, `$lines`, `$BATS_*`) on top of Bash.
+- **Run by tag.** Each `# bats file_tags=...` and `# bats test_tags=...` directive gets a run button that runs `bats --filter-tags <tags>` on the file.
+- **Highlighting** from tree-sitter-bats's own `highlights.scm`: Bats keywords, tag directives (`# bats file_tags=...`, `# bats test_tags=...`), helpers (`run`, `load`, `skip`, …), hooks (`setup`, `teardown`, …), and variables (`$status`, `$output`, `$lines`, `$BATS_*`) on top of Bash.
 - **Outline** of tests, hooks, and functions, for the outline panel and `editor: toggle outline`. Functions show by bare name, as bash-language-server lists them; one Bats runs as a test because of a `# @test` comment shows as `name # @test`.
 - **Vim text objects and motions**: tests and functions are functions (`af`, `if`, `]m`), adjacent comments are one comment.
 - **Language server** via [bash-language-server](https://github.com/bash-lsp/bash-language-server): ShellCheck diagnostics inside `@test` blocks, hover, completion, go to definition (including `load`ed `.bash` helpers), and `shfmt` formatting with `languageDialect` defaulted to `bats`.
@@ -41,7 +42,7 @@ Zed reserves the `bash-language-server` ID for its built-in Shell Script adapter
 
 ### Use a different `bats`
 
-Zed binds run buttons to tasks by tag: `bats-test` for a test, `bats-file` for a file. When your project's `.zed/tasks.json` or your global tasks has a task with the same tag, the run button uses yours instead of the extension's. For a project that vendors Bats as a submodule:
+Zed binds run buttons to tasks by tag: `bats-test` for a test, `bats-file` for a file, and `bats-tag` for a tag directive. When your project's `.zed/tasks.json` or your global tasks has a task with the same tag, the run button uses yours instead of the extension's. For a project that vendors Bats as a submodule:
 
 ```json
 [

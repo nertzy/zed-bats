@@ -6,6 +6,7 @@ Notable changes to `zed-bats` are documented here.
 
 ### Added
 
+- Added Bats test tag support (updated to tree-sitter-bats 0.3.0): highlight `# bats file_tags=...` and `# bats test_tags=...` directives and their tag names, and run a file's tests matching a tag from the gutter (`bats --filter-tags`, task tag `bats-tag`).
 - Added Bats snippets in `snippets/bats.json` (`@test`, lifecycle hooks, `run`, `load`/`bats_load_library`, `bats_require_minimum_version`, tag comments, `skip`, and separate `bats-assert`/`bats-support` helpers).
 - Added `bash-language-server` support for Bats files (registered as `bats-bash-language-server`), resolving `bash-language-server` from `PATH` or installing it from npm, and defaulting `bashIde.shfmt.languageDialect` to `bats`.
 

@@ -5,10 +5,18 @@ expression: "render(&matches(\"runnables\", &read(FIXTURE)))"
 (tag bats-file)
   @run 1:1 #!/usr/bin/env bats
 
+(tag bats-tag)
+  @BATS_TAG_DIRECTIVE 3:1 # bats file_tags=fixture
+  @run 3:8 file_tags
+
 (tag bats-test)
   @_bats-test 18:1 @test "greets by name" { …
   @run 18:1 @test
   @BATS_TEST_NAME 18:7 "greets by name"
+
+(tag bats-tag)
+  @BATS_TAG_DIRECTIVE 24:1 # bats test_tags=regex, fast
+  @run 24:8 test_tags
 
 (tag bats-test)
   @_bats-test 25:1 @test 'matches a.b* (literally) [x] {y} ^$ | +? \ too' { …

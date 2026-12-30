@@ -48,6 +48,17 @@
 ; keyword, from the list above.
 (test_marker_comment) @comment
 
+(tag_directive) @comment
+
+(tag_directive
+  [
+    "bats"
+    "file_tags"
+    "test_tags"
+  ] @keyword.directive)
+
+(tag) @label
+
 ; Commands
 ((command_name) @function.builtin
   (#match? @function.builtin

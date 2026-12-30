@@ -13,4 +13,4 @@ language_ids = { Bats = "shellscript" }
 
 [grammars.bats]
 repository = "https://github.com/nertzy/tree-sitter-bats"
-rev = "d4a5226512752e82687b93aaa8e83560d6fa2af8"  # v0.2.1
+rev = "78b981a2684471a34c8cc30f39d513648cb8a2f0"  # v0.3.0
