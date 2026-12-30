@@ -4,7 +4,7 @@ version = "0.0.0"
 edition = "2024"
 publish = false
 license = "MIT"
-description = "Query and task tests for the Bats Zed extension. Lives outside the extension root so Zed doesn't build it as a Rust extension."
+description = "Query and task tests for the Bats Zed extension. Lives outside the extension root to keep native grammar test dependencies out of the WASM extension crate."
 
 [dev-dependencies]
 insta = "1.49"

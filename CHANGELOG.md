@@ -4,6 +4,10 @@ Notable changes to `zed-bats` are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- Added `bash-language-server` support for Bats files (registered as `bats-bash-language-server`), resolving `bash-language-server` from `PATH` or installing it from npm, and defaulting `bashIde.shfmt.languageDialect` to `bats`.
+
 ## [0.1.2] - 2026-12-29
 
 ### Fixed
