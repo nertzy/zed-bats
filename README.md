@@ -12,6 +12,7 @@
 - **Outline** of tests, hooks, and functions, for the outline panel and `editor: toggle outline`. Functions show by bare name, as bash-language-server lists them; one Bats runs as a test because of a `# @test` comment shows as `name # @test`.
 - **Vim text objects and motions**: tests and functions are functions (`af`, `if`, `]m`), adjacent comments are one comment.
 - **Language server** via [bash-language-server](https://github.com/bash-lsp/bash-language-server): ShellCheck diagnostics inside `@test` blocks, hover, completion, go to definition (including `load`ed `.bash` helpers), and `shfmt` formatting with `languageDialect` defaulted to `bats`.
+- **Snippets** for `@test` blocks, lifecycle hooks (`setup`, `teardown`, `setup_file`, `teardown_file`), `run` assertions, `load`/`bats_load_library`, `bats_require_minimum_version`, tag comments, `skip`, and separate `bats-assert`/`bats-support` helpers.
 - **Brackets, indentation, comment toggling, and redaction** of assigned values while screen sharing.
 
 The run buttons need `bats` on the `PATH` Zed loads from your login shell. Tasks run from the project root, in `bash --norc --noprofile` whatever your shell is, so your shell startup files don't run first.

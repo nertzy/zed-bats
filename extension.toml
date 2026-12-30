@@ -5,6 +5,7 @@ schema_version = 1
 authors = ["Grant Hutchins <zed-plugins@nertzy.com>"]
 description = "Bats (Bash Automated Testing System) support for Zed: run each @test from the gutter, with outline and highlighting, built on tree-sitter-bats."
 repository = "https://github.com/nertzy/zed-bats"
+snippets = "snippets/bats.json"
 
 [language_servers.bats-bash-language-server]
 languages = ["Bats"]
@@ -12,4 +13,4 @@ language_ids = { Bats = "shellscript" }
 
 [grammars.bats]
 repository = "https://github.com/nertzy/tree-sitter-bats"
-rev = "d4a5226512752e82687b93aaa8e83560d6fa2af8" # v0.2.1
+rev = "d4a5226512752e82687b93aaa8e83560d6fa2af8"  # v0.2.1

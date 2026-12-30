@@ -6,6 +6,7 @@ Notable changes to `zed-bats` are documented here.
 
 ### Added
 
+- Added Bats snippets in `snippets/bats.json` (`@test`, lifecycle hooks, `run`, `load`/`bats_load_library`, `bats_require_minimum_version`, tag comments, `skip`, and separate `bats-assert`/`bats-support` helpers).
 - Added `bash-language-server` support for Bats files (registered as `bats-bash-language-server`), resolving `bash-language-server` from `PATH` or installing it from npm, and defaulting `bashIde.shfmt.languageDialect` to `bats`.
 
 ## [0.1.2] - 2026-12-29
