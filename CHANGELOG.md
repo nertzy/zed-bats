@@ -4,6 +4,8 @@ Notable changes to `zed-bats` are documented here.
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-30
+
 ### Added
 
 - Added Bats test tag support (updated to tree-sitter-bats 0.3.0): highlight `# bats file_tags=...` and `# bats test_tags=...` directives and their tag names, and run a file's tests matching a tag from the gutter (`bats --filter-tags`, task tag `bats-tag`).
