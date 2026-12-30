@@ -33,6 +33,12 @@ jq -r '.[0].command' languages/bats/tasks.json | shellcheck --shell=bash -
 
 Zed builds the grammar from the commit `[grammars.bats]` pins in `extension.toml`; the tests use the `tree-sitter-bats` release from crates.io that `test/Cargo.toml` names. Bump both together: the tests fail unless the crate was published from the pinned commit, as its `.cargo_vcs_info.json` records.
 
+### Query and task references
+
+When adding or changing queries or tasks, check [Zed's language extension docs](https://zed.dev/docs/extensions/languages) and permissively licensed extensions (such as those under [`zed-extensions`](https://github.com/zed-extensions)) for established patterns. Keep this repository MIT-licensed: never copy or adapt queries from Zed's GPL-licensed built-in `crates/grammars`.
+
+Keep two Zed constraints in mind: tasks have no interactive prompt (dynamic values come from `runnables.scm` captures as `ZED_CUSTOM_*` or from `$ZED_SELECTED_TEXT`), and outline entries only render captures inside `@item`.
+
 To try a change in Zed, run `zed: install dev extension` and choose your checkout. After editing a query, run `zed: rebuild dev extension` or reinstall it.
 
 Add or update tests for behavior changes. Pull requests should explain the problem, the chosen behavior, and any user-visible documentation changes.
